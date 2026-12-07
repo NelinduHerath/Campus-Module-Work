@@ -1,0 +1,2 @@
+Student_Name,Course_Name,Course_Fee,Theory_Marks,Practical_Marks,Assignment_Marks,Attendance,Final_Marks,Grade,Result,Paid_Amount,Balance,Payment_Status
+nel,cs,0,75.0,45.0,98.0,89.0,67.6,B,Repeat,780000.0,-780000.0,Overpaid

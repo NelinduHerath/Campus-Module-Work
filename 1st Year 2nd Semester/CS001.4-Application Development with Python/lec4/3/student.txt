@@ -1,0 +1,3 @@
+student name:nelindu
+student name:maths
+student name:75
