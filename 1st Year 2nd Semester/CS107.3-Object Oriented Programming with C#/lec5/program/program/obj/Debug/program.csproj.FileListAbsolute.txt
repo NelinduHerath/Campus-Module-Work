@@ -1,0 +1,7 @@
+C:\Users\nelin\OneDrive\Desktop\C#\lec5\program\program\obj\Debug\program.csproj.AssemblyReference.cache
+C:\Users\nelin\OneDrive\Desktop\C#\lec5\program\program\obj\Debug\program.csproj.CoreCompileInputs.cache
+C:\Users\nelin\OneDrive\Desktop\C#\lec5\program\program\bin\Debug\program.exe.config
+C:\Users\nelin\OneDrive\Desktop\C#\lec5\program\program\bin\Debug\program.exe
+C:\Users\nelin\OneDrive\Desktop\C#\lec5\program\program\bin\Debug\program.pdb
+C:\Users\nelin\OneDrive\Desktop\C#\lec5\program\program\obj\Debug\program.exe
+C:\Users\nelin\OneDrive\Desktop\C#\lec5\program\program\obj\Debug\program.pdb
