@@ -1,0 +1,28 @@
+
+<html>
+<head>
+  <title>Find Square</title>
+</head>
+<body>
+  <h2>Square Finder</h2>
+  <p id="result"></p>
+
+  <script>
+    
+    function findSquare(num) {
+      return num * num;
+    }
+
+    
+    let Input = prompt("Enter a number:");
+    let number = Number(Input);
+
+    
+    let square = findSquare(number);
+
+    
+    document.getElementById("result").textContent = 
+      `The square of ${number} is ${square}`;
+  </script>
+</body>
+</html>

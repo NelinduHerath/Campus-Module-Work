@@ -1,0 +1,336 @@
+
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Application Form</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef2f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .form-container {
+    background-color: #ffffff;
+    padding: 30px 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 480px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 25px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #34495e;
+    font-size: 14px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #fff;
+  }
+
+  input[type="file"] {
+    width: 100%;
+    font-size: 13px;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: #3498db;
+  }
+
+  .radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 14px;
+    color: #34495e;
+  }
+
+  .radio-group label, .checkbox-group label {
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 0;
+  }
+
+  .error-message {
+    color: #e74c3c;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 16px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background-color: #2980b9;
+  }
+
+  #resultMessage {
+    text-align: center;
+    margin-top: 18px;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    display: none;
+  }
+
+  .success {
+    background-color: #d4edda;
+    color: #155724;
+    display: block !important;
+  }
+
+  .failure {
+    background-color: #f8d7da;
+    color: #721c24;
+    display: block !important;
+  }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Job Application Form</h2>
+
+  <form id="jobApplicationForm" novalidate>
+
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" placeholder="Enter your full name">
+      <div class="error-message" id="fullNameError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="e.g. name@example.com">
+      <div class="error-message" id="emailError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="age">Age</label>
+      <input type="number" id="age" placeholder="Enter your age">
+      <div class="error-message" id="ageError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" placeholder="10 digit phone number">
+      <div class="error-message" id="phoneError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Gender</label>
+      <div class="radio-group">
+        <label><input type="radio" name="gender" value="Male"> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+      </div>
+      <div class="error-message" id="genderError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="jobPosition">Job Position</label>
+      <select id="jobPosition">
+        <option value="">-- Select a position --</option>
+        <option value="Software Engineer">Software Engineer</option>
+        <option value="Data Analyst">Data Analyst</option>
+        <option value="UI/UX Designer">UI/UX Designer</option>
+        <option value="Project Manager">Project Manager</option>
+        <option value="Quality Assurance">Quality Assurance</option>
+      </select>
+      <div class="error-message" id="jobPositionError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="experience">Years of Experience</label>
+      <input type="number" id="experience" placeholder="e.g. 0, 1, 2 ...">
+      <div class="error-message" id="experienceError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="resume">Upload Resume (PDF only)</label>
+      <input type="file" id="resume" accept=".pdf">
+      <div class="error-message" id="resumeError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Skills</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+        <label><input type="checkbox" name="skills" value="Python"> Python</label>
+        <label><input type="checkbox" name="skills" value="Java"> Java</label>
+        <label><input type="checkbox" name="skills" value="SQL"> SQL</label>
+        <label><input type="checkbox" name="skills" value="Communication"> Communication</label>
+        <label><input type="checkbox" name="skills" value="Leadership"> Leadership</label>
+      </div>
+      <div class="error-message" id="skillsError"></div>
+    </div>
+
+    <button type="submit">Submit</button>
+
+    <div id="resultMessage"></div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('jobApplicationForm');
+  const resultMessage = document.getElementById('resultMessage');
+
+  function clearErrors() {
+    const errorEls = document.querySelectorAll('.error-message');
+    errorEls.forEach(el => el.textContent = '');
+    resultMessage.className = '';
+    resultMessage.textContent = '';
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    clearErrors();
+    let isValid = true;
+
+    
+    const fullName = document.getElementById('fullName').value.trim();
+    const namePattern = /^[A-Za-z\s]+$/;
+    if (fullName === '') {
+      document.getElementById('fullNameError').textContent = 'Full Name is required.';
+      isValid = false;
+    } else if (!namePattern.test(fullName)) {
+      document.getElementById('fullNameError').textContent = 'Name should contain letters and spaces only.';
+      isValid = false;
+    }
+
+    
+    const email = document.getElementById('email').value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email === '') {
+      document.getElementById('emailError').textContent = 'Email Address is required.';
+      isValid = false;
+    } else if (!emailPattern.test(email)) {
+      document.getElementById('emailError').textContent = 'Please enter a valid email address.';
+      isValid = false;
+    }
+
+    
+    const age = document.getElementById('age').value.trim();
+    if (age === '') {
+      document.getElementById('ageError').textContent = 'Age is required.';
+      isValid = false;
+    } else if (isNaN(age) || Number(age) < 18 || Number(age) > 60) {
+      document.getElementById('ageError').textContent = 'Age must be between 18 and 60.';
+      isValid = false;
+    }
+
+    
+    const phone = document.getElementById('phone').value.trim();
+    const phonePattern = /^\d{10}$/;
+    if (phone === '') {
+      document.getElementById('phoneError').textContent = 'Phone Number is required.';
+      isValid = false;
+    } else if (!phonePattern.test(phone)) {
+      document.getElementById('phoneError').textContent = 'Phone Number must contain exactly 10 digits.';
+      isValid = false;
+    }
+
+    
+    const genderChecked = document.querySelector('input[name="gender"]:checked');
+    if (!genderChecked) {
+      document.getElementById('genderError').textContent = 'Please select a gender.';
+      isValid = false;
+    }
+
+    
+    const jobPosition = document.getElementById('jobPosition').value;
+    if (jobPosition === '') {
+      document.getElementById('jobPositionError').textContent = 'Please select a job position.';
+      isValid = false;
+    }
+
+    
+    const experience = document.getElementById('experience').value.trim();
+    if (experience === '') {
+      document.getElementById('experienceError').textContent = 'Years of Experience is required.';
+      isValid = false;
+    } else if (isNaN(experience) || Number(experience) < 0) {
+      document.getElementById('experienceError').textContent = 'Experience must be 0 or above.';
+      isValid = false;
+    }
+
+    
+    const resumeInput = document.getElementById('resume');
+    if (resumeInput.files.length === 0) {
+      document.getElementById('resumeError').textContent = 'Please upload your resume.';
+      isValid = false;
+    } else {
+      const fileName = resumeInput.files[0].name.toLowerCase();
+      if (!fileName.endsWith('.pdf')) {
+        document.getElementById('resumeError').textContent = 'Only PDF files are allowed.';
+        isValid = false;
+      }
+    }
+
+   -
+    const skillsChecked = document.querySelectorAll('input[name="skills"]:checked');
+    if (skillsChecked.length === 0) {
+      document.getElementById('skillsError').textContent = 'Please select at least one skill.';
+      isValid = false;
+    }
+
+    
+    if (isValid) {
+      resultMessage.textContent = 'Application Submitted Successfully!';
+      resultMessage.className = 'success';
+      form.reset();
+    } else {
+      resultMessage.textContent = 'Submission failed. Please fix the errors above.';
+      resultMessage.className = 'failure';
+    }
+  });
+</script>
+
+</body>
+</html>
